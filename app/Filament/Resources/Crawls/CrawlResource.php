@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Crawls;
 
 use App\Filament\Concerns\ScopedToUserProjects;
+use App\Filament\Resources\Crawls\Pages\CrawlArchitecture;
 use App\Filament\Resources\Crawls\Pages\ListCrawls;
 use App\Filament\Resources\Crawls\Pages\ViewCrawl;
 use App\Filament\Resources\Crawls\RelationManagers\IssuesRelationManager;
@@ -60,6 +61,7 @@ class CrawlResource extends Resource
         return [
             'index' => ListCrawls::route('/'),
             'view' => ViewCrawl::route('/{record}'),
+            'architecture' => CrawlArchitecture::route('/{record}/mimari'),
         ];
     }
 }
