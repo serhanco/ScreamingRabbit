@@ -9,6 +9,7 @@
             'declining' => ['Düşen sayfalar', 'Son 28 günde, önceki 28 güne göre tıklamaların en az %30\'unu kaybetti.'],
             'orphans' => ['Yetim sayfalar', 'Google\'da gösteriliyor ama taramada hiçbir sayfadan iç link almıyor.'],
             'zombies' => ['Zombi sayfalar', 'İndekslenebilir ama 90 gündür tek bir gösterim almadı; birleştirme, iyileştirme veya noindex düşünülmeli.'],
+            'links' => ['İç link önerileri', 'Sayfa bir sorguda 4–20. sırada. Aynı konudaki sayfalardan (başlık/H1 eşleşmesi), sorguyu bağlantı metni yaparak bu sayfaya link verin; bu sayfalar hedefe henüz link vermiyor.'],
             'index' => ['İndeks sorunları (URL denetimi)', 'Google bu sayfayı dizine eklememiş ya da sayfanın belirttiğinden farklı bir canonical seçmiş.'],
         ];
     @endphp
@@ -48,6 +49,10 @@
                         @case('zombies')
                             <tr class="text-left opacity-70"><th>Sayfa</th><th>İç link</th><th>Kelime</th></tr>
                             @foreach ($insights[$key] as $r)<tr><td class="break-all pe-3">{{ $r->url }}</td><td>{{ $r->inlinks }}</td><td>{{ $r->word_count }}</td></tr>@endforeach
+                            @break
+                        @case('links')
+                            <tr class="text-left opacity-70"><th>Bağlantı metni (sorgu)</th><th>Hedef sayfa</th><th>Pozisyon · gösterim</th><th>Link verecek sayfalar</th></tr>
+                            @foreach ($insights[$key] as $r)<tr><td class="pe-3 align-top">{{ $r['query'] }}</td><td class="break-all pe-3 align-top">{{ $r['target'] }}</td><td class="pe-3 align-top">{{ $pos($r['position']) }} · {{ $r['impressions'] }}</td><td>@foreach ($r['sources'] as $s)<div class="break-all">{{ $s['url'] }}</div>@endforeach</td></tr>@endforeach
                             @break
                         @case('index')
                             <tr class="text-left opacity-70"><th>Sayfa</th><th>Google durumu</th><th>Google'ın canonical'ı</th></tr>

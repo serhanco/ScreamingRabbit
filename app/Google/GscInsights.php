@@ -38,6 +38,7 @@ class GscInsights
             'orphans' => $this->orphans(),
             'zombies' => $this->zombies(),
             'index' => $this->indexIssues(),
+            'links' => InternalLinks::suggest($this->project),
         ];
     }
 

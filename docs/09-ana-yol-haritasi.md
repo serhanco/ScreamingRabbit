@@ -242,7 +242,7 @@ Her madde bağımsız bir pakettir; talebe göre öne çekilir.
 - ✓ Title/meta yeniden yazım önerisi (son tarama + GSC sorguları; WordPress sayfasında "AI ile başlık/meta öner", öneri listede düzenlenip onaylanır)
 - ✓ Toplu inceleme: "Toplu AI başlık/meta" (sorunlu sayfalar, en çok gösterim alan önce, her sayfa ayrı kuyruk işi), bekleyenleri tek tıkla onaylama
 - ✓ Eksik alt metni önerisi (görsel + bağlam; model görseli ve onu kullanan sayfaları görür, öneri onaylı değişiklik listesine düşer)
-- ○ İç link önerici (zayıf sayfalara, GSC fırsat sorgularıyla eşleşen kaynaklardan)
+- ✓ İç link önerici (zayıf sayfalara, GSC fırsat sorgularıyla eşleşen kaynaklardan; Search Console fırsatları sayfasında "İç link önerileri": 4–20. sıradaki sorgu = bağlantı metni, başlık/H1'i konuyla eşleşen ve henüz link vermeyen sayfalar)
 - ○ WordPress'te onaylı uygulama (WP-4) ve GSC ile etki ölçümü
 - ✓ Bulgu açıklamalarını müşteri diline çeviren rapor özeti (aylık raporda "AI ile özet yaz", taslakta düzenlenir, onayla müşteriye gider)
 
