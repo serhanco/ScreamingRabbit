@@ -140,8 +140,11 @@ class GoogleSettings extends Page
         }
 
         $projects = Project::query()->where('gsc_user_id', auth()->id())->count();
+        $missing = $connection->scopes === null || ! str_contains($connection->scopes, 'analytics.readonly')
+            ? ' YENİ İZİN GEREKİYOR: Analytics (GA4) ve Google Sheets için "Başka hesapla yeniden bağla"ya basıp aynı hesabı seç ve izin ekranındaki tüm kutuları işaretle.'
+            : '';
 
-        return "Bağlı hesap: {$connection->email}. Bu hesapla {$projects} proje okunuyor. Bugün {$connection->callsToday()} istek, {$connection->inspectionsToday()}/".UrlInspector::PER_CONNECTION_DAY.' URL denetimi yapıldı. Proje ayarlarından her projeye Search Console mülkünü seç; site listeni yalnızca sen görürsün.';
+        return "Bağlı hesap: {$connection->email}. Bu hesapla {$projects} proje okunuyor. Bugün {$connection->callsToday()} istek, {$connection->inspectionsToday()}/".UrlInspector::PER_CONNECTION_DAY.' URL denetimi yapıldı. Proje ayarlarından her projeye Search Console mülkünü seç; site listeni yalnızca sen görürsün.'.$missing;
     }
 
     public function save(): void

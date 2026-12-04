@@ -4,6 +4,7 @@ namespace App\Crawler;
 
 use App\Audit\Auditor;
 use App\Audit\SecurityHeaders;
+use App\Google\Sheets;
 use App\Jobs\CrawlBatch;
 use App\Models\Crawl;
 use App\Models\CrawlImage;
@@ -689,6 +690,9 @@ class CrawlRunner
             SpeedScan::prepare($this->crawl);
         }
         TaskBuilder::sync($this->crawl->project);
+        if (! $this->crawl->speed_scan && ($this->crawl->project->crawl_settings['sheets_auto'] ?? false)) {
+            Sheets::start($this->crawl);
+        }
     }
 
     private function fetchText(string $url): ?string

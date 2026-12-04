@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Projects\Pages;
 
 use App\Ai\Visibility;
 use App\Filament\Resources\Projects\ProjectResource;
+use App\Google\Analytics;
 use App\Models\AiQuery;
 use App\Models\AiQueryCheck;
 use App\Models\Setting;
@@ -168,6 +169,7 @@ class ProjectAiVisibility extends Page
         return [
             'queries' => $queries, 'latest' => $latest, 'summary' => Visibility::summary($this->record),
             'engines' => Visibility::engines(), 'settings' => Visibility::settings($this->record),
+            'ga4' => Analytics::summary($this->record),
         ];
     }
 

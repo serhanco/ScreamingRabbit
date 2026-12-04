@@ -5,8 +5,10 @@ namespace App\Google;
 use App\Models\GoogleConnection;
 use App\Models\Setting;
 use App\Models\User;
+use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
 
 /**
  * Talks to Google Search Console. The OAuth client id/secret (one Google Cloud app, set up by the primary admin) live
@@ -16,7 +18,9 @@ use Illuminate\Support\Facades\Http;
  */
 class GoogleClient
 {
-    public const SCOPES = ['openid', 'email', 'https://www.googleapis.com/auth/webmasters.readonly'];
+    /** Search Console, Analytics (GA4, read only) and Sheets for files this app creates (drive.file). */
+    public const SCOPES = ['openid', 'email', 'https://www.googleapis.com/auth/webmasters.readonly', 'https://www.googleapis.com/auth/analytics.readonly',
+        'https://www.googleapis.com/auth/drive.file'];
 
     private const AUTH_URL = 'https://accounts.google.com/o/oauth2/v2/auth';
 
@@ -84,7 +88,7 @@ class GoogleClient
 
         $email = Http::withToken($tokens['access_token'])->timeout(15)->get('https://openidconnect.googleapis.com/v1/userinfo')->json('email');
 
-        $connection = GoogleConnection::query()->updateOrCreate(['user_id' => $user->getKey()], ['email' => $email, 'refresh_token' => $tokens['refresh_token']]);
+        $connection = GoogleConnection::query()->updateOrCreate(['user_id' => $user->getKey()], ['email' => $email, 'refresh_token' => $tokens['refresh_token'], 'scopes' => $tokens['scope'] ?? null]);
         Cache::forget("google_sites:{$connection->id}");
         Cache::put("google_access_token:{$connection->id}", $tokens['access_token'], now()->addSeconds(max(60, ($tokens['expires_in'] ?? 3600) - 300)));
 
@@ -153,18 +157,14 @@ class GoogleClient
 
     private static function explain(\Throwable $e): string
     {
-        $body = $e instanceof \Illuminate\Http\Client\RequestException ? (string) $e->response->body() : $e->getMessage();
+        $body = $e instanceof RequestException ? (string) $e->response->body() : $e->getMessage();
 
         return match (true) {
-            str_contains($body, 'SERVICE_DISABLED') || str_contains($body, 'has not been used') || str_contains($body, 'accessNotConfigured')
-                => 'Google Cloud projende "Google Search Console API" kapalı. https://console.cloud.google.com/apis/library/searchconsole.googleapis.com adresini aç, "Etkinleştir" (Enable) düğmesine bas, 2 dakika sonra bu sayfayı yenile.',
-            str_contains($body, 'insufficient') || str_contains($body, 'ACCESS_TOKEN_SCOPE_INSUFFICIENT')
-                => 'Google bağlanırken Search Console izni verilmemiş. "Google bağlantısı" sayfasında "Başka hesapla yeniden bağla"ya bas ve izin ekranındaki Search Console kutusunu işaretle.',
-            str_contains($body, 'invalid_grant')
-                => 'Google bağlantısının süresi dolmuş veya iptal edilmiş. "Google bağlantısı" sayfasından yeniden bağla.',
-            str_contains($body, 'invalid_client') || str_contains($body, 'unauthorized_client')
-                => 'OAuth istemci kimliği veya gizli anahtarı hatalı. "Google bağlantısı" sayfasında kontrol et.',
-            default => 'Google site listesini vermedi: '.\Illuminate\Support\Str::limit(strip_tags($body), 200),
+            str_contains($body, 'SERVICE_DISABLED') || str_contains($body, 'has not been used') || str_contains($body, 'accessNotConfigured') => 'Google Cloud projende "Google Search Console API" kapalı. https://console.cloud.google.com/apis/library/searchconsole.googleapis.com adresini aç, "Etkinleştir" (Enable) düğmesine bas, 2 dakika sonra bu sayfayı yenile.',
+            str_contains($body, 'insufficient') || str_contains($body, 'ACCESS_TOKEN_SCOPE_INSUFFICIENT') => 'Google bağlanırken Search Console izni verilmemiş. "Google bağlantısı" sayfasında "Başka hesapla yeniden bağla"ya bas ve izin ekranındaki Search Console kutusunu işaretle.',
+            str_contains($body, 'invalid_grant') => 'Google bağlantısının süresi dolmuş veya iptal edilmiş. "Google bağlantısı" sayfasından yeniden bağla.',
+            str_contains($body, 'invalid_client') || str_contains($body, 'unauthorized_client') => 'OAuth istemci kimliği veya gizli anahtarı hatalı. "Google bağlantısı" sayfasında kontrol et.',
+            default => 'Google site listesini vermedi: '.Str::limit(strip_tags($body), 200),
         };
     }
 

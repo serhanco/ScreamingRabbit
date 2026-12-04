@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Facades\DB;
 
-#[Fillable(['client_id', 'name', 'base_url', 'platform', 'crawl_settings', 'crawl_auth', 'gsc_property', 'crawl_schedule', 'ai_visibility'])]
+#[Fillable(['client_id', 'name', 'base_url', 'platform', 'crawl_settings', 'crawl_auth', 'gsc_property', 'crawl_schedule', 'ai_visibility', 'ga4_property'])]
 class Project extends Model
 {
     use HasFactory;
@@ -42,6 +42,7 @@ class Project extends Model
             'crawl_settings' => 'array',
             'crawl_auth' => 'encrypted:array',
             'ai_visibility' => 'array',
+            'ga4_synced_on' => 'date',
             'gsc_synced_at' => 'datetime',
             'gsc_queries_synced_on' => 'date',
         ];
@@ -106,6 +107,11 @@ class Project extends Model
         static::saving(function (Project $project) {
             if ($project->isDirty('gsc_property') && auth()->check()) {
                 $project->gsc_user_id = filled($project->gsc_property) ? auth()->id() : null;
+            }
+            if ($project->isDirty('ga4_property') && auth()->check()) {
+                $project->ga4_user_id = filled($project->ga4_property) ? auth()->id() : null;
+                $project->ga4_synced_on = null;
+                $project->ga4_error = null;
             }
         });
     }
