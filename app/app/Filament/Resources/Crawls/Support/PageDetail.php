@@ -3,7 +3,9 @@
 namespace App\Filament\Resources\Crawls\Support;
 
 use App\Audit\RuleCatalog;
+use App\Models\AiReview;
 use App\Models\CrawlPage;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -16,7 +18,7 @@ class PageDetail
     private const QUERY_LIMIT = 20;
 
     /**
-     * @return array{page: CrawlPage, findings: array<int, array<string, string>>, inlinks: \Illuminate\Support\Collection, outlinks: \Illuminate\Support\Collection, queries: \Illuminate\Support\Collection, inspection: ?object}
+     * @return array{page: CrawlPage, findings: array<int, array<string, string>>, inlinks: Collection, outlinks: Collection, queries: Collection, inspection: ?object, review: ?AiReview}
      */
     public static function for(CrawlPage $page): array
     {
@@ -60,6 +62,8 @@ class PageDetail
             ->where('page_hash', $page->url_hash)
             ->first();
 
-        return compact('page', 'findings', 'inlinks', 'outlinks', 'queries', 'inspection');
+        $review = AiReview::where('project_id', $page->crawl->project_id)->where('url_hash', $page->url_hash)->first();
+
+        return compact('page', 'findings', 'inlinks', 'outlinks', 'queries', 'inspection', 'review');
     }
 }
