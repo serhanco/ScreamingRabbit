@@ -3,6 +3,7 @@
 namespace App\Reports;
 
 use App\Ai\QualityReview;
+use App\Ai\Visibility;
 use App\Audit\HealthScore;
 use App\Audit\RuleCatalog;
 use App\Crawler\BotAccess;
@@ -101,6 +102,7 @@ class CrawlReport
             'ai' => $this->aiVisibility($groups->pluck('rule')->all()),
             'wordpress' => $this->wordPress($groups->pluck('rule')->all()),
             'reviews' => $this->reviews(),
+            'ai_answers' => Visibility::summary($crawl->project),
             'tasks' => $this->tasks(),
             'gsc' => $this->searchConsole(),
             'uptime' => $this->uptime(),

@@ -32,6 +32,7 @@ class Ai
         'quality' => ['Kalite yorumu (title, şema, içerik, GEO/AEO)', 'cheap'],
         'report_summary' => ['Müşteri raporu özeti', 'strong'],
         'internal_links' => ['İç link önerisi', 'cheap'],
+        'visibility' => ['AI görünürlük (aramasız cevap)', 'cheap'],
     ];
 
     /** Anthropic's current models and list prices (USD per million tokens, input/output), filled in as defaults. */

@@ -247,8 +247,9 @@ Her madde bağımsız bir pakettir; talebe göre öne çekilir.
 - ✓ Bulgu açıklamalarını müşteri diline çeviren rapor özeti (aylık raporda "AI ile özet yaz", taslakta düzenlenir, onayla müşteriye gider)
 
 **AI görünürlük ölçümü (AEO-2)**
-- ○ Belirlenen sorgular için ChatGPT, Perplexity, Google AI Overviews / AI Mode, Claude cevaplarında sitenin alıntılanması ve marka geçişi takibi (resmî API'lerle, kullanım şartlarına uygun)
-- ○ Rakip karşılaştırması: aynı sorgularda kimin alıntılandığı
+- ✓ Belirlenen sorgular için AI cevaplarında sitenin alıntılanması ve marka geçişi takibi (proje → AI görünürlük; ücretsiz: Gemini + Google Search grounding = AI Overviews / AI Mode altyapısı, kaynak sırası kesin; model bilgisiyle aramasız cevapta marka/alan adı geçişi; sorular elle veya GSC'den, haftalık otomatik; müşteri raporunda bölüm)
+- ○ ChatGPT, Perplexity, Claude web aramalı cevapları: ücretli API gerektirir, Serhan onaylarsa eklenecek
+- ✓ Rakip karşılaştırması: aynı sorgularda kimin alıntılandığı (rakip alan adları + en çok kaynak gösterilen siteler, önceki döneme göre oran)
 - ○ GA4 / sunucu logunda AI kaynaklı ziyaret ve bot trafiği (chatgpt.com, perplexity.ai yönlendirmeleri)
 - ✓ Sayfa bazlı "LLM okunabilirlik" değerlendirmesi ve somut yeniden yazım önerisi (AI kalite yorumunun GEO/AEO bölümü; ayarlı sağlayıcıyla, Claude dahil)
 

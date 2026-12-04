@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Facades\DB;
 
-#[Fillable(['client_id', 'name', 'base_url', 'platform', 'crawl_settings', 'crawl_auth', 'gsc_property', 'crawl_schedule'])]
+#[Fillable(['client_id', 'name', 'base_url', 'platform', 'crawl_settings', 'crawl_auth', 'gsc_property', 'crawl_schedule', 'ai_visibility'])]
 class Project extends Model
 {
     use HasFactory;
@@ -41,6 +41,7 @@ class Project extends Model
         return [
             'crawl_settings' => 'array',
             'crawl_auth' => 'encrypted:array',
+            'ai_visibility' => 'array',
             'gsc_synced_at' => 'datetime',
             'gsc_queries_synced_on' => 'date',
         ];
@@ -75,6 +76,11 @@ class Project extends Model
             : null;
 
         return ['user' => filled($auth['user'] ?? null) ? $auth['user'] : null, 'password' => $auth['password'] ?? null, 'headers' => $headers, 'login' => $login];
+    }
+
+    public function aiQueries(): HasMany
+    {
+        return $this->hasMany(AiQuery::class);
     }
 
     public function tasks(): HasMany

@@ -229,6 +229,23 @@
         </table>
     @endif
 
+    @if (! empty($report['ai_answers']))
+        <h2>Yapay zekâ cevaplarında siteniz</h2>
+        <p style="margin:4px 0">Belirlenen sorular yapay zekâya düzenli olarak soruldu; cevaplarda sitenizin kaynak gösterilip gösterilmediği ve markanızın anılıp anılmadığı ölçüldü.</p>
+        <table class="grid">
+            <tr><th>Ölçüm</th><th>Soru</th><th>Kaynak gösterildi</th><th>Marka anıldı</th><th>Rakipler</th></tr>
+            @foreach ($report['ai_answers']['engines'] as $engine => $e)
+                <tr>
+                    <td>{{ $e['label'] }}</td>
+                    <td>{{ $e['total'] }}</td>
+                    <td>{{ $engine === 'google' ? $e['cited'].' (%'.(int) round($e['cited'] / max(1, $e['total']) * 100).')'.($e['cited_before'] !== null ? ' · önceki %'.$e['cited_before'] : '') : '–' }}</td>
+                    <td>{{ $e['mentioned'] }} (%{{ (int) round($e['mentioned'] / max(1, $e['total']) * 100) }})</td>
+                    <td>@foreach ($e['competitors'] as $domain => $count){{ $domain }}: {{ $count }}@if (! $loop->last)<br>@endif @endforeach</td>
+                </tr>
+            @endforeach
+        </table>
+    @endif
+
     @if (! empty($report['reviews']))
         <h2>Sayfa kalitesi: uzman yorumu</h2>
         <p style="margin:4px 0">Öne çıkan sayfaların içerik, başlık, yapısal veri ve yapay zekâ aramalarında alıntılanabilirlik açısından değerlendirmesi (AI destekli, ekibimizce seçildi).</p>

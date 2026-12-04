@@ -24,6 +24,11 @@ class EditProject extends EditRecord
                 ->color('gray')
                 ->visible(fn (): bool => filled($this->record->gsc_property))
                 ->url(fn (): string => ProjectResource::getUrl('insights', ['record' => $this->record])),
+            Action::make('aiVisibility')
+                ->label('AI görünürlük')
+                ->icon(Heroicon::OutlinedChatBubbleLeftRight)
+                ->color('gray')
+                ->url(fn (): string => ProjectResource::getUrl('ai-visibility', ['record' => $this->record])),
             Action::make('aiQuality')
                 ->label('AI kalite yorumu')
                 ->icon(Heroicon::OutlinedSparkles)
