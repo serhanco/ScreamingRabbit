@@ -6,6 +6,7 @@ use App\Crawler\CrawlScheduler;
 use App\Crawler\CustomExtraction;
 use App\Crawler\FormLogin;
 use App\Crawler\UrlFilter;
+use App\Google\Analytics;
 use App\Google\GoogleClient;
 use App\Models\Project;
 use Filament\Forms\Components\Repeater;
@@ -74,6 +75,15 @@ class ProjectForm
                             ->searchable()
                             ->placeholder('Bağlı değil')
                             ->helperText(fn (?Project $record): string => self::gscHelp($record)),
+                        Select::make('ga4_property')
+                            ->label('Google Analytics 4 mülkü')
+                            ->options(fn (?Project $record): array => array_filter([$record?->ga4_property => $record?->ga4_property])
+                                + rescue(fn () => Analytics::properties(auth()->user()), [], false))
+                            ->disabled(fn (): bool => ! GoogleClient::connected(auth()->user()))
+                            ->searchable()
+                            ->placeholder('Bağlı değil')
+                            ->helperText(fn (?Project $record): string => $record?->ga4_error
+                                ?? (GoogleClient::connected(auth()->user()) ? (Analytics::problem(auth()->user()) ?? 'Ziyaret, etkileşim ve dönüşümler (anahtar etkinlikler) günde bir çekilir; AI asistanlarından gelen ziyaretler ayrıca gösterilir.') : 'Önce "Google bağlantısı" sayfasından Google hesabını bağla.')),
                     ]),
                 Section::make('Tarama ayarları')
                     ->description('Boş bırakılan alanlar varsayılan değeri kullanır. Müşteri sitesini yormamak için düşük değerlerle başlayın.')
@@ -121,6 +131,9 @@ class ProjectForm
                         Toggle::make('crawl_settings.respect_robots')
                             ->label('robots.txt kurallarına uy')
                             ->default($defaults['respect_robots']),
+                        Toggle::make('crawl_settings.sheets_auto')
+                            ->label('Her taramadan sonra Google Sheets\'e aktar')
+                            ->helperText('Sonuçlar (sayfalar ve sorunlar) Google hesabında yeni bir tabloya yazılır; bağlantı taramanın sayfasında görünür.'),
                         Toggle::make('crawl_settings.check_external')
                             ->label('Dış linkleri kontrol et')
                             ->helperText('Başka sitelere verilen linkler tarama sonunda bir kez kontrol edilir (en fazla '.$defaults['max_external'].').')

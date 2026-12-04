@@ -45,6 +45,19 @@
         </div>
     @endif
 
+    @if ($ga4)
+        <x-filament::section heading="AI asistanlarından gelen ziyaretler (GA4, son 28 gün)" :description="'Veri '.\Carbon\Carbon::parse($ga4['until'])->format('d.m.Y').' tarihine kadar'">
+            <div class="text-sm space-y-1">
+                <div><span class="text-2xl font-semibold">{{ number_format($ga4['ai_sessions'], 0, ',', '.') }}</span> oturum (önceki 28 gün {{ number_format($ga4['ai_sessions_before'], 0, ',', '.') }}) · tüm ziyaretlerin %{{ $ga4['sessions'] > 0 ? number_format($ga4['ai_sessions'] / $ga4['sessions'] * 100, 1, ',', '.') : 0 }}'i · {{ $ga4['ai_key_events'] }} dönüşüm</div>
+                <div>@foreach ($ga4['ai_by_source'] as $s){{ $s['label'] }}: {{ $s['sessions'] }}@if (! $loop->last) · @endif @endforeach</div>
+                @if ($ga4['ai_pages'])
+                    <div class="pt-2 font-medium">AI'dan en çok ziyaret alan sayfalar</div>
+                    @foreach ($ga4['ai_pages'] as $p)<div class="break-all">{{ $p['page'] }} · {{ $p['ai_sessions'] }}</div>@endforeach
+                @endif
+            </div>
+        </x-filament::section>
+    @endif
+
     <x-filament::section heading="Sorular" :description="$queries->where('active', true)->count().' etkin soru · en fazla '.\App\Filament\Resources\Projects\Pages\ProjectAiVisibility::MAX_QUERIES">
         @forelse ($queries as $q)
             @php($checks = $latest->get($q->id, collect())->keyBy('engine'))

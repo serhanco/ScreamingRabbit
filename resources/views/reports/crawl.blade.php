@@ -229,6 +229,16 @@
         </table>
     @endif
 
+    @if (! empty($report['ga4']))
+        @php($ga = $report['ga4'])
+        <h2>Site ziyaretleri (Google Analytics, son 28 gün)</h2>
+        <table class="grid">
+            <tr><td>Ziyaret (oturum)</td><td>{{ number_format($ga['sessions'], 0, ',', '.') }}</td><td class="muted">önceki 28 gün {{ number_format($ga['sessions_before'], 0, ',', '.') }}</td></tr>
+            <tr><td>Dönüşüm (anahtar etkinlik)</td><td>{{ number_format($ga['key_events'], 0, ',', '.') }}</td><td class="muted">önceki 28 gün {{ number_format($ga['key_events_before'], 0, ',', '.') }}</td></tr>
+            <tr><td>Yapay zekâ asistanlarından gelen ziyaret</td><td>{{ number_format($ga['ai_sessions'], 0, ',', '.') }}</td><td class="muted">önceki 28 gün {{ number_format($ga['ai_sessions_before'], 0, ',', '.') }}@if ($ga['ai_by_source']) · @foreach ($ga['ai_by_source'] as $s){{ $s['label'] }} {{ $s['sessions'] }}@if (! $loop->last), @endif @endforeach @endif</td></tr>
+        </table>
+    @endif
+
     @if (! empty($report['ai_answers']))
         <h2>Yapay zekâ cevaplarında siteniz</h2>
         <p style="margin:4px 0">Belirlenen sorular yapay zekâya düzenli olarak soruldu; cevaplarda sitenizin kaynak gösterilip gösterilmediği ve markanızın anılıp anılmadığı ölçüldü.</p>

@@ -13,7 +13,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
  */
 class CrawlCsv
 {
-    private const PAGE_COLUMNS = [
+    public const PAGE_COLUMNS = [
         'url' => 'URL', 'status_code' => 'Durum kodu', 'state' => 'Durum', 'depth' => 'Derinlik', 'in_sitemap' => 'Sitemap',
         'title' => 'Title', 'meta_description' => 'Meta description', 'h1' => 'H1', 'h1_count' => 'H1 sayısı',
         'canonical' => 'Canonical', 'schema_types' => 'Şema türleri', 'meta_robots' => 'Meta robots', 'x_robots' => 'X-Robots-Tag', 'word_count' => 'Kelime',

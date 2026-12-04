@@ -9,6 +9,8 @@ use App\Exports\SpeedXlsx;
 use App\Filament\Pages\SpeedScans;
 use App\Filament\Resources\Crawls\CrawlActions;
 use App\Filament\Resources\Crawls\CrawlResource;
+use App\Google\GoogleClient;
+use App\Google\Sheets;
 use App\Models\Crawl;
 use App\Performance\SpeedScan;
 use App\Reports\CrawlReport;
@@ -106,6 +108,12 @@ class ViewCrawl extends ViewRecord
                 ->color('gray')
                 ->visible(fn (Crawl $record): bool => $record->status === 'completed' && ! $record->speed_scan)
                 ->url(fn (Crawl $record): string => CrawlResource::getUrl('architecture', ['record' => $record])),
+            Action::make('openSheet')
+                ->label(fn (Crawl $record): string => $record->sheet_state === 'running' ? 'Sheets hazırlanıyor…' : 'Google Sheets\'te aç')
+                ->icon(Heroicon::OutlinedTableCells)
+                ->color('gray')
+                ->visible(fn (Crawl $record): bool => filled($record->sheet_url))
+                ->url(fn (Crawl $record): ?string => $record->sheet_url, shouldOpenInNewTab: true),
             $this->speedActions(),
             ActionGroup::make([
                 Action::make('csvPages')
@@ -118,6 +126,16 @@ class ViewCrawl extends ViewRecord
                     ->label('Hız raporu (Excel)')
                     ->visible(fn (Crawl $record): bool => $record->speed_scan && $record->speedResults()->where('state', 'done')->exists())
                     ->action(fn (Crawl $record) => (new SpeedXlsx($record))->download()),
+                Action::make('sheets')
+                    ->label(fn (Crawl $record): string => $record->sheet_state === 'running' ? 'Google Sheets\'e aktarılıyor…' : 'Google Sheets\'e aktar')
+                    ->visible(fn (Crawl $record): bool => $record->status === 'completed' && ! $record->speed_scan && GoogleClient::connected(auth()->user()))
+                    ->disabled(fn (Crawl $record): bool => $record->sheet_state === 'running')
+                    ->action(function (Crawl $record): void {
+                        $error = Sheets::start($record, auth()->user());
+                        $error === null
+                            ? Notification::make()->title('Aktarım başladı')->body('Büyük sitelerde birkaç dakika sürer; bitince bu sayfada "Google Sheets\'te aç" düğmesi çıkar.')->success()->send()
+                            : Notification::make()->title('Aktarılamadı')->body($error)->danger()->send();
+                    }),
                 Action::make('sitemap')
                     ->label('Site haritası (XML)')
                     ->tooltip('İndekslenebilir sayfalar ve görselleriyle; WordPress dışı siteler için veya kontrol amacıyla')

@@ -3,12 +3,16 @@
 namespace Tests\Feature;
 
 use App\Filament\Pages\GoogleSettings;
-use App\Filament\Resources\Projects\Pages\EditProject;
-use App\Filament\Widgets\GoogleSetupGuide;
 use App\Filament\Resources\Crawls\Pages\ViewCrawl;
 use App\Filament\Resources\Crawls\RelationManagers\PagesRelationManager;
+use App\Filament\Resources\Crawls\Support\PageDetail;
+use App\Filament\Resources\Projects\Pages\EditProject;
+use App\Filament\Resources\Projects\ProjectResource;
+use App\Filament\Widgets\GoogleSetupGuide;
 use App\Google\GoogleClient;
+use App\Google\GscInsights;
 use App\Google\GscSync;
+use App\Google\UrlInspector;
 use App\Models\Crawl;
 use App\Models\CrawlPage;
 use App\Models\GoogleConnection;
@@ -16,6 +20,7 @@ use App\Models\Project;
 use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\Factory;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
@@ -61,8 +66,8 @@ class GscTest extends TestCase
         Setting::put('google_client_secret', null);
 
         Livewire::test(GoogleSetupGuide::class)
-            ->assertSee('Adım 1/7')
-            ->assertSee('Bu düğme 6. adımda')
+            ->assertSee('Adım 1/8')
+            ->assertSee('Bu düğme 7. adımda')
             ->set('clientId', ' id-1.apps.googleusercontent.com ')
             ->set('clientSecret', 'secret-1')
             ->call('saveKeys')
@@ -137,7 +142,7 @@ class GscTest extends TestCase
     private function fakeSitesResponse(array $body, int $status = 200): void
     {
         Cache::flush();
-        Http::swap(new \Illuminate\Http\Client\Factory);
+        Http::swap(new Factory);
         Http::fake([
             'oauth2.googleapis.com/token' => Http::response(['access_token' => 'access-1', 'expires_in' => 3599]),
             'www.googleapis.com/webmasters/v3/sites' => Http::response($body, $status),
@@ -284,7 +289,7 @@ class GscTest extends TestCase
         $crawl = Crawl::create(['project_id' => $project->id, 'status' => 'completed', 'settings' => []]);
         $page = CrawlPage::create(['crawl_id' => $crawl->id, 'url' => 'https://example.com/a', 'url_hash' => sha1('https://example.com/a'), 'state' => 'done', 'status_code' => 200]);
 
-        $html = view('crawls.page-detail', ['detail' => \App\Filament\Resources\Crawls\Support\PageDetail::for($page)])->render();
+        $html = view('crawls.page-detail', ['detail' => PageDetail::for($page)])->render();
         $this->assertStringContainsString('diş beyazlatma fiyat', $html);
         $this->assertStringContainsString('3,2', $html);
     }
@@ -305,8 +310,8 @@ class GscTest extends TestCase
         }
         CrawlPage::create(['crawl_id' => $crawl->id, 'url' => 'https://example.com/gone', 'url_hash' => sha1('https://example.com/gone'), 'state' => 'done', 'status_code' => 404]);
 
-        $this->assertSame(2, \App\Google\UrlInspector::run($project));
-        $this->assertSame(0, \App\Google\UrlInspector::run($project), 'checked pages wait a week');
+        $this->assertSame(2, UrlInspector::run($project));
+        $this->assertSame(0, UrlInspector::run($project), 'checked pages wait a week');
         Http::assertSent(fn ($request) => str_contains($request->url(), 'urlInspection') && $request['siteUrl'] === 'sc-domain:example.com');
 
         Livewire::test(PagesRelationManager::class, ['ownerRecord' => $crawl, 'pageClass' => ViewCrawl::class])
@@ -316,7 +321,7 @@ class GscTest extends TestCase
             ->assertCanSeeTableRecords([CrawlPage::where('url', 'https://example.com/b')->first()]);
 
         $page = CrawlPage::where('url', 'https://example.com/a')->first();
-        $html = view('crawls.page-detail', ['detail' => \App\Filament\Resources\Crawls\Support\PageDetail::for($page)])->render();
+        $html = view('crawls.page-detail', ['detail' => PageDetail::for($page)])->render();
         $this->assertStringContainsString('20.10.2026', $html);
     }
 
@@ -344,7 +349,7 @@ class GscTest extends TestCase
             CrawlPage::create(['crawl_id' => $crawl->id, 'url' => 'https://example.com'.$path, 'url_hash' => sha1('https://example.com'.$path), 'state' => 'done', 'status_code' => 200, 'content_type' => 'text/html', 'depth' => 1, 'inlinks' => 1]);
         }
 
-        $insights = (new \App\Google\GscInsights($project))->all();
+        $insights = (new GscInsights($project))->all();
         $this->assertSame(['https://example.com/low'], $insights['low_ctr']->pluck('page')->all());
         $this->assertSame(['implant', 'implant'], $insights['opportunities']->pluck('query')->all());
         $this->assertSame(['implant'], $insights['cannibalization']->pluck('query')->all());
@@ -353,7 +358,7 @@ class GscTest extends TestCase
         $this->assertSame(['https://example.com/', 'https://example.com/dead'], $insights['zombies']->pluck('url')->all());
         $this->assertSame(['https://example.com/low'], $insights['index']->pluck('url')->all());
 
-        $this->get(\App\Filament\Resources\Projects\ProjectResource::getUrl('insights', ['record' => $project]))
+        $this->get(ProjectResource::getUrl('insights', ['record' => $project]))
             ->assertOk()
             ->assertSee('Fırsat sorguları')
             ->assertSee('https://example.com/orphan');

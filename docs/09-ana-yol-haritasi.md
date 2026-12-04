@@ -250,16 +250,17 @@ Her madde bağımsız bir pakettir; talebe göre öne çekilir.
 - ✓ Belirlenen sorgular için AI cevaplarında sitenin alıntılanması ve marka geçişi takibi (proje → AI görünürlük; ücretsiz: Gemini + Google Search grounding = AI Overviews / AI Mode altyapısı, kaynak sırası kesin; model bilgisiyle aramasız cevapta marka/alan adı geçişi; sorular elle veya GSC'den, haftalık otomatik; müşteri raporunda bölüm)
 - ○ ChatGPT, Perplexity, Claude web aramalı cevapları: ücretli API gerektirir, Serhan onaylarsa eklenecek
 - ✓ Rakip karşılaştırması: aynı sorgularda kimin alıntılandığı (rakip alan adları + en çok kaynak gösterilen siteler, önceki döneme göre oran)
-- ○ GA4 / sunucu logunda AI kaynaklı ziyaret ve bot trafiği (chatgpt.com, perplexity.ai yönlendirmeleri)
+- ✓ GA4'te AI kaynaklı ziyaretler (chatgpt.com, perplexity.ai, gemini, copilot, claude.ai… yönlendirmeleri; AI görünürlük sayfasında, sayfa detayında ve müşteri raporunda)
+- ○ Sunucu logunda AI bot trafiği **[VPS]** (erişim logu gerekir)
 - ✓ Sayfa bazlı "LLM okunabilirlik" değerlendirmesi ve somut yeniden yazım önerisi (AI kalite yorumunun GEO/AEO bölümü; ayarlı sağlayıcıyla, Claude dahil)
 
 **İleri analiz**
 - ○ Semantik benzerlik ve içerik kümeleri (embedding), konu dışı içerik tespiti
 - ○ Log dosyası analizi: Googlebot ve AI botlarının gerçek tarama davranışı, crawl budget israfı **[VPS]** (erişim logu gerekir)
-- ○ GA4 entegrasyonu (dönüşüm ve etkileşim bağlamı)
+- ✓ GA4 entegrasyonu (dönüşüm ve etkileşim bağlamı; proje ayarlarında GA4 mülkü, günlük senkron: kaynak × gün ve açılış sayfası; Google bağlantısına Analytics izni eklendi, Analytics Data + Admin API açılmalı)
 - ○ Erişilebilirlik (axe, WCAG) **[VPS]**
 - ✓ Site mimarisi görselleştirme (ağaç / kuvvet yönlü grafik; tarama → "Site mimarisi": en önemli 400 sayfa ve aralarındaki iç linkler, derinliğe veya duruma göre renk; URL klasör ağacı; d3 uygulamanın içinde barındırılıyor)
-- ○ Google Sheets'e otomatik export
+- ✓ Google Sheets'e otomatik export (tarama → Dışa aktar → "Google Sheets'e aktar"; proje ayarında "Her taramadan sonra"; Sayfalar + Sorunlar sekmeleri, 2.000 satırlık kuyruk adımlarıyla)
 - ✓ MCP sunucusu: ScreamingRabbit'i Claude'dan doğal dille kullanma (/mcp, laravel/mcp; kullanıcı başına anahtar "Claude ile kullan (MCP)" sayfasında; araçlar: projeler, proje özeti, bulgu sayfaları, sayfa detayı, GSC fırsatları, AI görünürlük, tarama başlatma; panel yetkileriyle)
 - ○ Diğer platform modülleri (Shopify vb.), talep olursa
 

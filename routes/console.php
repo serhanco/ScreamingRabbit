@@ -4,6 +4,7 @@ use App\Ai\Visibility;
 use App\Crawler\CrawlMaintenance;
 use App\Crawler\CrawlScheduler;
 use App\Crawler\RedirectChecker;
+use App\Google\Analytics;
 use App\Google\GscDrop;
 use App\Google\GscSync;
 use App\Models\ActivityLog;
@@ -40,6 +41,9 @@ Schedule::call(fn () => Artisan::call('queue:work', ['--stop-when-empty' => true
 Schedule::call(fn () => PageWatcher::runDue())->name('page-watch')->everyFiveMinutes()->withoutOverlapping(5);
 
 // Search Console numbers: one short window per project each run, so the 16-month backfill spreads over many runs.
+// GA4: once a day per project, a few projects per run.
+Schedule::call(fn () => Analytics::runAll())->name('ga4-sync')->everyThirtyMinutes()->withoutOverlapping(10);
+
 Schedule::call(fn () => GscSync::runAll())->name('gsc-sync')->everyTenMinutes()->withoutOverlapping(10);
 
 // Site migration checks: a few old URLs each minute until the list is done.

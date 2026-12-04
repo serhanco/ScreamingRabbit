@@ -18,7 +18,7 @@ class PageDetail
     private const QUERY_LIMIT = 20;
 
     /**
-     * @return array{page: CrawlPage, findings: array<int, array<string, string>>, inlinks: Collection, outlinks: Collection, queries: Collection, inspection: ?object, review: ?AiReview}
+     * @return array{page: CrawlPage, findings: array<int, array<string, string>>, inlinks: Collection, outlinks: Collection, queries: Collection, inspection: ?object, review: ?AiReview, ga4: ?object}
      */
     public static function for(CrawlPage $page): array
     {
@@ -62,8 +62,9 @@ class PageDetail
             ->where('page_hash', $page->url_hash)
             ->first();
 
+        $ga4 = DB::table('ga4_pages')->where('project_id', $page->crawl->project_id)->where('page_hash', $page->url_hash)->first();
         $review = AiReview::where('project_id', $page->crawl->project_id)->where('url_hash', $page->url_hash)->first();
 
-        return compact('page', 'findings', 'inlinks', 'outlinks', 'queries', 'inspection', 'review');
+        return compact('page', 'findings', 'inlinks', 'outlinks', 'queries', 'inspection', 'review', 'ga4');
     }
 }
