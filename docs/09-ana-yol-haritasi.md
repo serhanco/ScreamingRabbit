@@ -243,7 +243,7 @@ Her madde bağımsız bir pakettir; talebe göre öne çekilir.
 - ✓ Toplu inceleme: "Toplu AI başlık/meta" (sorunlu sayfalar, en çok gösterim alan önce, her sayfa ayrı kuyruk işi), bekleyenleri tek tıkla onaylama
 - ✓ Eksik alt metni önerisi (görsel + bağlam; model görseli ve onu kullanan sayfaları görür, öneri onaylı değişiklik listesine düşer)
 - ✓ İç link önerici (zayıf sayfalara, GSC fırsat sorgularıyla eşleşen kaynaklardan; Search Console fırsatları sayfasında "İç link önerileri": 4–20. sıradaki sorgu = bağlantı metni, başlık/H1'i konuyla eşleşen ve henüz link vermeyen sayfalar)
-- ○ WordPress'te onaylı uygulama (WP-4) ve GSC ile etki ölçümü
+- ✓ WordPress'te onaylı uygulama (WP-4) ve GSC ile etki ölçümü (AI başlık/meta/alt metin önerileri onaylı değişiklik listesinden siteye yazılır; uygulanan başlık/açıklama/noindex değişikliklerinin 28 gün önce/sonra tıklama, gösterim ve CTR'si listede)
 - ✓ Bulgu açıklamalarını müşteri diline çeviren rapor özeti (aylık raporda "AI ile özet yaz", taslakta düzenlenir, onayla müşteriye gider)
 
 **AI görünürlük ölçümü (AEO-2)**
@@ -255,7 +255,7 @@ Her madde bağımsız bir pakettir; talebe göre öne çekilir.
 - ✓ Sayfa bazlı "LLM okunabilirlik" değerlendirmesi ve somut yeniden yazım önerisi (AI kalite yorumunun GEO/AEO bölümü; ayarlı sağlayıcıyla, Claude dahil)
 
 **İleri analiz**
-- ○ Semantik benzerlik ve içerik kümeleri (embedding), konu dışı içerik tespiti
+- ✓ Semantik benzerlik ve içerik kümeleri (embedding), konu dışı içerik tespiti (tarama → "Semantik analiz": en önemli 600 sayfanın başlık/H1/açıklaması Gemini embedding ile, ücretsiz; konu kümeleri, %93+ aynı konu çiftleri, konu dışı sayfalar)
 - ○ Log dosyası analizi: Googlebot ve AI botlarının gerçek tarama davranışı, crawl budget israfı **[VPS]** (erişim logu gerekir)
 - ✓ GA4 entegrasyonu (dönüşüm ve etkileşim bağlamı; proje ayarlarında GA4 mülkü, günlük senkron: kaynak × gün ve açılış sayfası; Google bağlantısına Analytics izni eklendi, Analytics Data + Admin API açılmalı)
 - ○ Erişilebilirlik (axe, WCAG) **[VPS]**

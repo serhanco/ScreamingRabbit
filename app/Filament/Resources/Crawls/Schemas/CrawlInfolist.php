@@ -23,6 +23,11 @@ class CrawlInfolist
                 Section::make()
                     ->schema([ViewEntry::make('overview')->hiddenLabel()->view('crawls.overview')])
                     ->columnSpanFull(),
+                Section::make('Semantik içerik analizi')
+                    ->description('Sayfa konularının (başlık, H1, açıklama) Gemini embedding ile karşılaştırılması.')
+                    ->collapsible()
+                    ->visible(fn (Crawl $record): bool => $record->semantic_state !== null)
+                    ->schema([ViewEntry::make('semantic')->hiddenLabel()->view('crawls.semantic')]),
                 Section::make('Google Sheets aktarımı yapılamadı')
                     ->visible(fn (Crawl $record): bool => $record->sheet_state === 'error')
                     ->schema([TextEntry::make('sheet_error')->hiddenLabel()->color('danger')]),

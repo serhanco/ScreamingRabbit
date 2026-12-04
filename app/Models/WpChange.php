@@ -24,7 +24,7 @@ class WpChange extends Model
 
     protected function casts(): array
     {
-        return ['applied_at' => 'datetime'];
+        return ['applied_at' => 'datetime', 'impact' => 'array'];
     }
 
     public function project(): BelongsTo

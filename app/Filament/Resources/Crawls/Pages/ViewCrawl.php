@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Crawls\Pages;
 
+use App\Ai\Semantic;
 use App\Crawler\CrawlRunner;
 use App\Exports\CrawlCsv;
 use App\Exports\CrawlSitemap;
@@ -108,6 +109,18 @@ class ViewCrawl extends ViewRecord
                 ->color('gray')
                 ->visible(fn (Crawl $record): bool => $record->status === 'completed' && ! $record->speed_scan)
                 ->url(fn (Crawl $record): string => CrawlResource::getUrl('architecture', ['record' => $record])),
+            Action::make('semantic')
+                ->label(fn (Crawl $record): string => $record->semantic_state === 'running' ? 'Semantik analiz sürüyor…' : 'Semantik analiz')
+                ->icon(Heroicon::OutlinedSquares2x2)
+                ->color('gray')
+                ->visible(fn (Crawl $record): bool => $record->status === 'completed' && ! $record->speed_scan && Semantic::available() && auth()->user()->canDo('crawl', $record->project_id))
+                ->disabled(fn (Crawl $record): bool => $record->semantic_state === 'running')
+                ->requiresConfirmation()
+                ->modalDescription('En önemli '.Semantic::MAX_PAGES.' sayfanın konusu (başlık, H1, açıklama) Gemini ile vektöre çevrilir; konu kümeleri, birbirinin aynısı konular ve sitenin geneline uymayan sayfalar bulunur. Ücretsiz kotayla birkaç dakika sürer.')
+                ->action(function (Crawl $record): void {
+                    $error = Semantic::start($record);
+                    $error === null ? Notification::make()->title('Semantik analiz başladı')->success()->send() : Notification::make()->title('Başlatılamadı')->body($error)->danger()->send();
+                }),
             Action::make('openSheet')
                 ->label(fn (Crawl $record): string => $record->sheet_state === 'running' ? 'Sheets hazırlanıyor…' : 'Google Sheets\'te aç')
                 ->icon(Heroicon::OutlinedTableCells)
