@@ -4234,6 +4234,7 @@ class ComposerStaticInit85e22ec6d7fe25e9c86262e941479bc9
         'App\\Google\\GscDrop' => __DIR__ . '/../..' . '/app/Google/GscDrop.php',
         'App\\Google\\GscInsights' => __DIR__ . '/../..' . '/app/Google/GscInsights.php',
         'App\\Google\\GscSync' => __DIR__ . '/../..' . '/app/Google/GscSync.php',
+        'App\\Google\\InternalLinks' => __DIR__ . '/../..' . '/app/Google/InternalLinks.php',
         'App\\Google\\UrlInspector' => __DIR__ . '/../..' . '/app/Google/UrlInspector.php',
         'App\\Http\\Controllers\\Controller' => __DIR__ . '/../..' . '/app/Http/Controllers/Controller.php',
         'App\\Http\\Controllers\\GoogleAuthController' => __DIR__ . '/../..' . '/app/Http/Controllers/GoogleAuthController.php',

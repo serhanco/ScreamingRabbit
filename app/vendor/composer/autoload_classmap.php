@@ -3485,6 +3485,7 @@ return array(
     'App\\Google\\GscDrop' => $baseDir . '/app/Google/GscDrop.php',
     'App\\Google\\GscInsights' => $baseDir . '/app/Google/GscInsights.php',
     'App\\Google\\GscSync' => $baseDir . '/app/Google/GscSync.php',
+    'App\\Google\\InternalLinks' => $baseDir . '/app/Google/InternalLinks.php',
     'App\\Google\\UrlInspector' => $baseDir . '/app/Google/UrlInspector.php',
     'App\\Http\\Controllers\\Controller' => $baseDir . '/app/Http/Controllers/Controller.php',
     'App\\Http\\Controllers\\GoogleAuthController' => $baseDir . '/app/Http/Controllers/GoogleAuthController.php',
