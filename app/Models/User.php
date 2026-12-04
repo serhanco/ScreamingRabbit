@@ -18,7 +18,7 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\DB;
 
 #[Fillable(['name', 'email', 'password', 'alert_email', 'telegram_chat_id', 'alert_kinds', 'quiet_from', 'quiet_to', 'weekly_digest', 'role', 'is_active'])]
-#[Hidden(['password', 'remember_token', 'app_authentication_secret', 'app_authentication_recovery_codes'])]
+#[Hidden(['password', 'remember_token', 'app_authentication_secret', 'app_authentication_recovery_codes', 'mcp_token'])]
 class User extends Authenticatable implements FilamentUser, HasAppAuthentication, HasAppAuthenticationRecovery
 {
     /** @use HasFactory<UserFactory> */
@@ -49,6 +49,7 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
             'alert_kinds' => 'array',
             'is_active' => 'boolean',
             'is_primary' => 'boolean',
+            'mcp_token_used_at' => 'datetime',
             'quiet_from' => 'integer',
             'quiet_to' => 'integer',
             'weekly_digest' => 'boolean',
