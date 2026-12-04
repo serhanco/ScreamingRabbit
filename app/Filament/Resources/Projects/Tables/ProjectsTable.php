@@ -62,6 +62,11 @@ class ProjectsTable
                     ->color('gray')
                     ->visible(fn (Project $record): bool => $record->platform === 'wordpress')
                     ->url(fn (Project $record): string => ProjectResource::getUrl('wordpress', ['record' => $record])),
+                Action::make('aiQuality')
+                    ->label('AI kalite')
+                    ->icon(Heroicon::OutlinedSparkles)
+                    ->color('gray')
+                    ->url(fn (Project $record): string => ProjectResource::getUrl('ai-quality', ['record' => $record])),
                 EditAction::make(),
             ])
             ->toolbarActions([

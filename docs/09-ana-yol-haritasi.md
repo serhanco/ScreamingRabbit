@@ -231,12 +231,12 @@ Her madde bağımsız bir pakettir; talebe göre öne çekilir.
 - ✓ Tüm AI çıktıları öneridir: panelde onay/ret, düzenleme, kim neyi onayladı kaydı
 
 **AI kalite yorumu (AI-1)** — kontrollerin yalnızca varlığını değil kalitesini değerlendirir
-- ○ Title/meta: arama niyetine uygunluk, tıklanabilirlik, marka/anahtar kelime dengesi
-- ○ Alt metin: görselle ve bağlamla uyum (görsel modeli)
-- ○ Şema: içerikle tutarlılık, eksik ama eklenmesi gereken türler
-- ○ GEO/AEO: alıntılanabilirlik, doğrudan cevap kalitesi, E-E-A-T eksikleri, llms.txt içeriğinin yeterliliği
-- ○ İçerik: ince/yinelenen içerik, okunabilirlik, güncellik yorumu
-- ○ Her bulguya "neden önemli + somut öneri" metni, müşteri raporuna da aktarılabilir
+- ✓ Title/meta: arama niyetine uygunluk, tıklanabilirlik, marka/anahtar kelime dengesi
+- ✓ Alt metin: görselle ve bağlamla uyum (kalite yorumunda dosya adı ve bağlamdan; görseli gören model tek görsel için alt metin önerisinde)
+- ✓ Şema: içerikle tutarlılık, eksik ama eklenmesi gereken türler
+- ✓ GEO/AEO: alıntılanabilirlik, doğrudan cevap kalitesi, E-E-A-T eksikleri, llms.txt içeriğinin yeterliliği
+- ✓ İçerik: ince/yinelenen içerik, okunabilirlik, güncellik yorumu
+- ✓ Her bulguya "neden önemli + somut öneri" metni, müşteri raporuna da aktarılabilir (proje → AI kalite: tek sayfa veya toplu, en çok gösterim alan önce; "Rapora ekle" denenler raporda "Sayfa kalitesi: uzman yorumu" bölümünde)
 
 **AI destekli aksiyonlar (AI-0 üzerinden, uygulamada çalışır)**
 - ✓ Title/meta yeniden yazım önerisi (son tarama + GSC sorguları; WordPress sayfasında "AI ile başlık/meta öner", öneri listede düzenlenip onaylanır)
@@ -250,7 +250,7 @@ Her madde bağımsız bir pakettir; talebe göre öne çekilir.
 - ○ Belirlenen sorgular için ChatGPT, Perplexity, Google AI Overviews / AI Mode, Claude cevaplarında sitenin alıntılanması ve marka geçişi takibi (resmî API'lerle, kullanım şartlarına uygun)
 - ○ Rakip karşılaştırması: aynı sorgularda kimin alıntılandığı
 - ○ GA4 / sunucu logunda AI kaynaklı ziyaret ve bot trafiği (chatgpt.com, perplexity.ai yönlendirmeleri)
-- ○ Claude API ile sayfa bazlı "LLM okunabilirlik" değerlendirmesi ve somut yeniden yazım önerisi
+- ✓ Sayfa bazlı "LLM okunabilirlik" değerlendirmesi ve somut yeniden yazım önerisi (AI kalite yorumunun GEO/AEO bölümü; ayarlı sağlayıcıyla, Claude dahil)
 
 **İleri analiz**
 - ○ Semantik benzerlik ve içerik kümeleri (embedding), konu dışı içerik tespiti

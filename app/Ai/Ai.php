@@ -29,7 +29,7 @@ class Ai
     public const TASKS = [
         'title_meta' => ['Title/meta önerisi', 'cheap'],
         'alt_text' => ['Alt metin önerisi', 'cheap'],
-        'quality' => ['Kalite yorumu (title, şema, içerik, GEO/AEO)', 'strong'],
+        'quality' => ['Kalite yorumu (title, şema, içerik, GEO/AEO)', 'cheap'],
         'report_summary' => ['Müşteri raporu özeti', 'strong'],
         'internal_links' => ['İç link önerisi', 'cheap'],
     ];

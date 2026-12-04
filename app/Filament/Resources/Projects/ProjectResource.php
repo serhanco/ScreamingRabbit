@@ -6,6 +6,7 @@ use App\Filament\Concerns\ScopedToUserProjects;
 use App\Filament\Resources\Projects\Pages\CreateProject;
 use App\Filament\Resources\Projects\Pages\EditProject;
 use App\Filament\Resources\Projects\Pages\ListProjects;
+use App\Filament\Resources\Projects\Pages\ProjectAiQuality;
 use App\Filament\Resources\Projects\Pages\ProjectInsights;
 use App\Filament\Resources\Projects\Pages\ProjectSegments;
 use App\Filament\Resources\Projects\Pages\ProjectWordPress;
@@ -86,6 +87,7 @@ class ProjectResource extends Resource
             'insights' => ProjectInsights::route('/{record}/firsatlar'),
             'segments' => ProjectSegments::route('/{record}/segmentler'),
             'wordpress' => ProjectWordPress::route('/{record}/wordpress'),
+            'ai-quality' => ProjectAiQuality::route('/{record}/ai-kalite'),
         ];
     }
 }

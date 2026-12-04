@@ -229,6 +229,23 @@
         </table>
     @endif
 
+    @if (! empty($report['reviews']))
+        <h2>Sayfa kalitesi: uzman yorumu</h2>
+        <p style="margin:4px 0">Öne çıkan sayfaların içerik, başlık, yapısal veri ve yapay zekâ aramalarında alıntılanabilirlik açısından değerlendirmesi (AI destekli, ekibimizce seçildi).</p>
+        @foreach ($report['reviews'] as $review)
+            <p style="margin:10px 0 2px"><strong>{{ $review['score'] }}/100</strong> · <span style="word-break:break-all">{{ $review['url'] }}</span></p>
+            @if ($review['summary'])<p style="margin:2px 0" class="muted">{{ $review['summary'] }}</p>@endif
+            <table class="grid">
+                @foreach ($review['findings'] as $f)
+                    <tr>
+                        <td style="width:90px">{{ $f['severity_label'] }}<br><span class="muted" style="font-size:10px">{{ $f['area_label'] }}</span></td>
+                        <td>{{ $f['problem'] }}@if ($f['suggestion'])<br><span class="muted">Öneri: {{ $f['suggestion'] }}</span>@endif</td>
+                    </tr>
+                @endforeach
+            </table>
+        @endforeach
+    @endif
+
     @if (! empty($report['wordpress']))
         @php($wp = $report['wordpress'])
         <h2>WordPress</h2>

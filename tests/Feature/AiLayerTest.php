@@ -62,8 +62,8 @@ class AiLayerTest extends TestCase
         $this->assertSame('Yeni başlık', $again->text);
         $this->assertCount(1, $driver->calls, 'the cached answer costs nothing');
 
-        Ai::ask('quality', 'Sistem', 'Başlık öner');
-        $this->assertSame('claude-opus-5-5', $driver->calls[1]['model'] ?? null, 'quality uses the strong model');
+        Ai::ask('report_summary', 'Sistem', 'Başlık öner');
+        $this->assertSame('claude-opus-5-5', $driver->calls[1]['model'] ?? null, 'the report summary uses the strong model');
         $this->assertNotEquals('sk-test', Setting::query()->whereKey('ai_key_anthropic')->value('value'), 'keys are stored encrypted');
         $this->assertSame('sk-test', Crypt::decryptString(Setting::query()->whereKey('ai_key_anthropic')->value('value')));
     }

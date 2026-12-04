@@ -2,9 +2,11 @@
 
 namespace App\Reports;
 
+use App\Ai\QualityReview;
 use App\Audit\HealthScore;
 use App\Audit\RuleCatalog;
 use App\Crawler\BotAccess;
+use App\Models\AiReview;
 use App\Models\Crawl;
 use App\Models\CrawlIssue;
 use App\Models\Incident;
@@ -98,6 +100,7 @@ class CrawlReport
             'bots' => BotAccess::present($crawl->bot_access),
             'ai' => $this->aiVisibility($groups->pluck('rule')->all()),
             'wordpress' => $this->wordPress($groups->pluck('rule')->all()),
+            'reviews' => $this->reviews(),
             'tasks' => $this->tasks(),
             'gsc' => $this->searchConsole(),
             'uptime' => $this->uptime(),
@@ -294,6 +297,22 @@ class CrawlReport
         }
 
         return $lines;
+    }
+
+    /**
+     * AI quality reviews someone ticked for the report: per page a score, the verdict and the findings with suggestions.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function reviews(): array
+    {
+        return AiReview::where('project_id', $this->crawl->project_id)->where('in_report', true)->orderBy('score')->limit(10)->get()
+            ->map(fn (AiReview $review) => [
+                'url' => $review->url, 'score' => $review->score, 'summary' => $review->summary,
+                'findings' => collect($review->findings ?? [])->take(5)->map(fn (array $f) => $f + [
+                    'area_label' => QualityReview::AREAS[$f['area']] ?? '', 'severity_label' => QualityReview::SEVERITIES[$f['severity']] ?? '',
+                ])->all(),
+            ])->all();
     }
 
     /**
