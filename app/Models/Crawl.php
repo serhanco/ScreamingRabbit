@@ -31,6 +31,7 @@ class Crawl extends Model
             'sitemap_found' => 'boolean',
             'bot_access' => 'array',
             'llms_txt' => 'array',
+            'semantic' => 'array',
             'wp_checks' => 'array',
             'pagespeed' => 'array',
             'speed_scan' => 'boolean',

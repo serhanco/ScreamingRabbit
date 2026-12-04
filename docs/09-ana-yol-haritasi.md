@@ -255,7 +255,7 @@ Her madde bağımsız bir pakettir; talebe göre öne çekilir.
 - ✓ Sayfa bazlı "LLM okunabilirlik" değerlendirmesi ve somut yeniden yazım önerisi (AI kalite yorumunun GEO/AEO bölümü; ayarlı sağlayıcıyla, Claude dahil)
 
 **İleri analiz**
-- ○ Semantik benzerlik ve içerik kümeleri (embedding), konu dışı içerik tespiti
+- ✓ Semantik benzerlik ve içerik kümeleri (embedding), konu dışı içerik tespiti (tarama → "Semantik analiz": en önemli 600 sayfanın başlık/H1/açıklaması Gemini embedding ile, ücretsiz; konu kümeleri, %93+ aynı konu çiftleri, konu dışı sayfalar)
 - ○ Log dosyası analizi: Googlebot ve AI botlarının gerçek tarama davranışı, crawl budget israfı **[VPS]** (erişim logu gerekir)
 - ✓ GA4 entegrasyonu (dönüşüm ve etkileşim bağlamı; proje ayarlarında GA4 mülkü, günlük senkron: kaynak × gün ve açılış sayfası; Google bağlantısına Analytics izni eklendi, Analytics Data + Admin API açılmalı)
 - ○ Erişilebilirlik (axe, WCAG) **[VPS]**
