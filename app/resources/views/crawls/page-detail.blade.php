@@ -18,6 +18,9 @@
             <dt class="font-medium">Alıntılanabilirlik</dt>
             <dd>Soru başlığı {{ $p->aeo['questions'] }} (kısa cevaplı {{ $p->aeo['answered'] }}) · Liste {{ $p->aeo['lists'] }} · Tablo {{ $p->aeo['tables'] }} · SSS {{ $p->aeo['faq'] ? 'var' : 'yok' }} · Dış kaynak {{ $p->aeo['sources'] }} · Rakamlı ifade {{ $p->aeo['numbers'] }} · Alıntı {{ $p->aeo['quotes'] ?? 0 }}</dd>
         @endif
+        @if ($g = $detail['ga4'])
+            <dt class="font-medium">GA4 (28 gün)</dt><dd>{{ $g->sessions }} oturum · {{ $g->engaged }} etkileşimli · {{ $g->key_events }} dönüşüm @if ($g->ai_sessions) · {{ $g->ai_sessions }} AI asistanından @endif</dd>
+        @endif
         <dt class="font-medium">Kelime / Yanıt</dt><dd>{{ $p->word_count ?? '—' }} / {{ $p->response_ms ? $p->response_ms.' ms' : '—' }}</dd>
     </dl>
 

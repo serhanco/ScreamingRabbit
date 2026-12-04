@@ -7,6 +7,7 @@ use App\Ai\Visibility;
 use App\Audit\HealthScore;
 use App\Audit\RuleCatalog;
 use App\Crawler\BotAccess;
+use App\Google\Analytics;
 use App\Models\AiReview;
 use App\Models\Crawl;
 use App\Models\CrawlIssue;
@@ -103,6 +104,7 @@ class CrawlReport
             'wordpress' => $this->wordPress($groups->pluck('rule')->all()),
             'reviews' => $this->reviews(),
             'ai_answers' => Visibility::summary($crawl->project),
+            'ga4' => Analytics::summary($crawl->project),
             'tasks' => $this->tasks(),
             'gsc' => $this->searchConsole(),
             'uptime' => $this->uptime(),

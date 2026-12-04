@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 /**
  * One member's own Google account (offline access). Only that member sees the account's Search Console site list.
  */
-#[Fillable(['user_id', 'email', 'refresh_token'])]
+#[Fillable(['user_id', 'email', 'refresh_token', 'scopes'])]
 #[Hidden(['refresh_token'])]
 class GoogleConnection extends Model
 {

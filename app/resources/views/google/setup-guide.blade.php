@@ -23,6 +23,11 @@
             'url' => 'https://console.cloud.google.com/apis/library/searchconsole.googleapis.com',
         ],
         [
+            'title' => 'Analytics ve Sheets erişimini aç',
+            'body' => 'Aşağıdaki üç sayfayı sırayla aç ve her birinde mavi <b>Etkinleştir / Enable</b> düğmesine bas: <a class="underline" target="_blank" href="https://console.cloud.google.com/apis/library/analyticsdata.googleapis.com">Analytics Data API</a>, <a class="underline" target="_blank" href="https://console.cloud.google.com/apis/library/analyticsadmin.googleapis.com">Analytics Admin API</a>, <a class="underline" target="_blank" href="https://console.cloud.google.com/apis/library/sheets.googleapis.com">Google Sheets API</a>. Üçü de ücretsiz.',
+            'url' => 'https://console.cloud.google.com/apis/library/analyticsdata.googleapis.com',
+        ],
+        [
             'title' => 'Uygulamanı Google\'a tanıt',
             'body' => '<b>Başlayın / Get started</b> düğmesine bas. Sırayla: uygulama adına <b>ScreamingRabbit</b>, e-posta alanına kendi adresini yaz, <b>İleri / Next</b>. Kitle olarak <b>Harici / External</b> seç, <b>İleri</b>. Yine kendi e-postanı yaz, <b>İleri</b>. Onay kutusunu işaretle, <b>Oluştur / Create</b>.',
             'url' => 'https://console.cloud.google.com/auth/overview',
@@ -56,6 +61,7 @@
         $steps = [array_merge(end($steps), ['body' => '<b>Google hesabını bağla</b> düğmesine bas ve kendi müşteri sitelerini Search Console\'da gören hesabını seç. "Google bu uygulamayı doğrulamadı" yazısı çıkarsa <b>Gelişmiş</b>\'e, sonra <b>ScreamingRabbit\'e git</b>\'e bas ve izin ver. Bitince kendi projelerinin ayarlarından ilgili Search Console mülkünü seç. Site listeni yalnızca sen görürsün.'])];
     }
     $total = count($steps);
+    $formStep = collect($steps)->search(fn ($step) => array_key_exists('form', $step)) + 1;
 @endphp
 
 <div style="display: grid; gap: .75rem;">
@@ -122,7 +128,7 @@
                         @if ($configured)
                             <x-filament::button tag="a" :href="route('filament.admin.google.connect')" icon="heroicon-m-link">Google hesabını bağla</x-filament::button>
                         @else
-                            <span style="font-size: .875rem; opacity: .65;">Bu düğme 6. adımda iki değeri kaydedince açılır.</span>
+                            <span style="font-size: .875rem; opacity: .65;">Bu düğme {{ $formStep }}. adımda iki değeri kaydedince açılır.</span>
                         @endif
                     </div>
                 @endif

@@ -23,6 +23,9 @@ class CrawlInfolist
                 Section::make()
                     ->schema([ViewEntry::make('overview')->hiddenLabel()->view('crawls.overview')])
                     ->columnSpanFull(),
+                Section::make('Google Sheets aktarımı yapılamadı')
+                    ->visible(fn (Crawl $record): bool => $record->sheet_state === 'error')
+                    ->schema([TextEntry::make('sheet_error')->hiddenLabel()->color('danger')]),
                 Section::make('Sağlık skoru nasıl hesaplandı?')
                     ->description(HealthScore::EXPLANATION)
                     ->collapsible()
