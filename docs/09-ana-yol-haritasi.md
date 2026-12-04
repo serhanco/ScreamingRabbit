@@ -258,7 +258,7 @@ Her madde bağımsız bir pakettir; talebe göre öne çekilir.
 - ○ Log dosyası analizi: Googlebot ve AI botlarının gerçek tarama davranışı, crawl budget israfı **[VPS]** (erişim logu gerekir)
 - ○ GA4 entegrasyonu (dönüşüm ve etkileşim bağlamı)
 - ○ Erişilebilirlik (axe, WCAG) **[VPS]**
-- ○ Site mimarisi görselleştirme (ağaç / kuvvet yönlü grafik)
+- ✓ Site mimarisi görselleştirme (ağaç / kuvvet yönlü grafik; tarama → "Site mimarisi": en önemli 400 sayfa ve aralarındaki iç linkler, derinliğe veya duruma göre renk; URL klasör ağacı; d3 uygulamanın içinde barındırılıyor)
 - ○ Google Sheets'e otomatik export
 - ✓ MCP sunucusu: ScreamingRabbit'i Claude'dan doğal dille kullanma (/mcp, laravel/mcp; kullanıcı başına anahtar "Claude ile kullan (MCP)" sayfasında; araçlar: projeler, proje özeti, bulgu sayfaları, sayfa detayı, GSC fırsatları, AI görünürlük, tarama başlatma; panel yetkileriyle)
 - ○ Diğer platform modülleri (Shopify vb.), talep olursa

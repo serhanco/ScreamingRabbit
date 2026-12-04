@@ -100,6 +100,12 @@ class ViewCrawl extends ViewRecord
 
                     return response()->streamDownload(fn () => print ($report->pdf()), $report->filename(), ['Content-Type' => 'application/pdf']);
                 }),
+            Action::make('architecture')
+                ->label('Site mimarisi')
+                ->icon(Heroicon::OutlinedShare)
+                ->color('gray')
+                ->visible(fn (Crawl $record): bool => $record->status === 'completed' && ! $record->speed_scan)
+                ->url(fn (Crawl $record): string => CrawlResource::getUrl('architecture', ['record' => $record])),
             $this->speedActions(),
             ActionGroup::make([
                 Action::make('csvPages')
