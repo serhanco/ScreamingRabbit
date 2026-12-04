@@ -35,7 +35,7 @@ class OpenAiCompatibleDriver implements Driver
                 401, 403 => "{$this->label} API anahtarı geçersiz.",
                 429 => "{$this->label} istek sınırına takıldı; biraz sonra yeniden denenecek.",
                 default => "{$this->label} hata verdi (HTTP {$response->status()}): ".mb_substr((string) $response->json('error.message'), 0, 200),
-            });
+            }, rateLimited: $response->status() === 429);
         }
 
         return [

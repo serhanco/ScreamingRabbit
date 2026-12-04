@@ -3490,6 +3490,7 @@ return array(
     'App\\Http\\Controllers\\WordPressController' => $baseDir . '/app/Http/Controllers/WordPressController.php',
     'App\\Http\\Middleware\\ApplyUserPalette' => $baseDir . '/app/Http/Middleware/ApplyUserPalette.php',
     'App\\Http\\Middleware\\RunPendingMigrations' => $baseDir . '/app/Http/Middleware/RunPendingMigrations.php',
+    'App\\Jobs\\Concerns\\ThrottlesAi' => $baseDir . '/app/Jobs/Concerns/ThrottlesAi.php',
     'App\\Jobs\\CrawlBatch' => $baseDir . '/app/Jobs/CrawlBatch.php',
     'App\\Jobs\\ProposeTitleMeta' => $baseDir . '/app/Jobs/ProposeTitleMeta.php',
     'App\\Listeners\\DeliverMonitorAlert' => $baseDir . '/app/Listeners/DeliverMonitorAlert.php',

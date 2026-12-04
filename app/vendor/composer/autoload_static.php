@@ -4239,6 +4239,7 @@ class ComposerStaticInit85e22ec6d7fe25e9c86262e941479bc9
         'App\\Http\\Controllers\\WordPressController' => __DIR__ . '/../..' . '/app/Http/Controllers/WordPressController.php',
         'App\\Http\\Middleware\\ApplyUserPalette' => __DIR__ . '/../..' . '/app/Http/Middleware/ApplyUserPalette.php',
         'App\\Http\\Middleware\\RunPendingMigrations' => __DIR__ . '/../..' . '/app/Http/Middleware/RunPendingMigrations.php',
+        'App\\Jobs\\Concerns\\ThrottlesAi' => __DIR__ . '/../..' . '/app/Jobs/Concerns/ThrottlesAi.php',
         'App\\Jobs\\CrawlBatch' => __DIR__ . '/../..' . '/app/Jobs/CrawlBatch.php',
         'App\\Jobs\\ProposeTitleMeta' => __DIR__ . '/../..' . '/app/Jobs/ProposeTitleMeta.php',
         'App\\Listeners\\DeliverMonitorAlert' => __DIR__ . '/../..' . '/app/Listeners/DeliverMonitorAlert.php',

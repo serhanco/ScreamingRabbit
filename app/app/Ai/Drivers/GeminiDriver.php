@@ -32,7 +32,7 @@ class GeminiDriver implements Driver
                 400, 401, 403 => 'Gemini isteği reddetti: '.mb_substr((string) $response->json('error.message'), 0, 200),
                 429 => 'Gemini istek sınırına takıldı; biraz sonra yeniden denenecek.',
                 default => "Gemini hata verdi (HTTP {$response->status()}).",
-            });
+            }, rateLimited: $response->status() === 429);
         }
 
         $text = collect($response->json('candidates.0.content.parts') ?? [])->pluck('text')->filter()->implode('');

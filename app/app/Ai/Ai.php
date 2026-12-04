@@ -72,6 +72,7 @@ class Ai
         }
 
         $errors = [];
+        $rateLimited = true;
         foreach ($providers as $provider) {
             $model = self::model($provider, $tier);
             $key = hash('sha256', implode("\n", [$provider, $model, $maxTokens, $system, $prompt, ...array_map(fn (array $image) => hash('sha256', $image['data']), $images)]));
@@ -86,6 +87,7 @@ class Ai
             } catch (AiException $e) {
                 self::log($task, $provider, $model, $projectId, $key, 'error', error: $e->getMessage());
                 $errors[] = $e->getMessage();
+                $rateLimited = $rateLimited && $e->rateLimited;
                 if (! $e->tryFallback) {
                     break;
                 }
@@ -99,7 +101,8 @@ class Ai
             return new AiResult($answer['text'], $provider, $answer['model'], $cost, false, $request->id);
         }
 
-        throw new AiException(implode(' ', array_unique($errors)), tryFallback: false);
+        // Only "too many requests" everywhere means a later retry can work; a bad key or a full budget will not.
+        throw new AiException(implode(' ', array_unique($errors)), tryFallback: false, rateLimited: $rateLimited);
     }
 
     /** An answer that turned out unusable is not served from the cache again (its cost stays counted). */
