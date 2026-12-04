@@ -38,9 +38,10 @@ class TitleMeta
     /**
      * Asks the AI and saves its title and description as proposals.
      *
+     * @param  bool  $throwWhenRateLimited  background jobs pass true so a "too many requests" answer is retried later
      * @return list<WpChange>|string the proposals, or why there are none
      */
-    public static function propose(Project $project, string $url, User $user): array|string
+    public static function propose(Project $project, string $url, User $user, bool $throwWhenRateLimited = false): array|string
     {
         $connection = $project->wpConnection;
         if ($connection === null || ! $connection->isConnected()) {
@@ -57,6 +58,10 @@ class TitleMeta
         try {
             $result = Ai::ask('title_meta', self::SYSTEM, self::prompt($project, $url), $project->id, 600);
         } catch (AiException $e) {
+            if ($throwWhenRateLimited && $e->rateLimited) {
+                throw $e;
+            }
+
             return $e->getMessage();
         }
         $answer = self::parse($result->text);

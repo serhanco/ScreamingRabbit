@@ -2,7 +2,9 @@
 
 namespace App\Jobs;
 
+use App\Ai\AiException;
 use App\Ai\TitleMeta;
+use App\Jobs\Concerns\ThrottlesAi;
 use App\Models\Project;
 use App\Models\User;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -12,11 +14,9 @@ use Illuminate\Support\Facades\Log;
 /** One page of a bulk AI title/meta run; each page is its own short job so shared hosting time limits are never hit. */
 class ProposeTitleMeta implements ShouldQueue
 {
-    use Queueable;
+    use Queueable, ThrottlesAi;
 
     public int $timeout = 55;
-
-    public int $tries = 1;
 
     public function __construct(public int $projectId, public string $url, public int $userId) {}
 
@@ -27,7 +27,13 @@ class ProposeTitleMeta implements ShouldQueue
         if ($project === null || $user === null) {
             return;
         }
-        $result = TitleMeta::propose($project, $this->url, $user);
+        try {
+            $result = TitleMeta::propose($project, $this->url, $user, throwWhenRateLimited: true);
+        } catch (AiException) {
+            $this->releaseRateLimited();
+
+            return;
+        }
         if (is_string($result)) {
             Log::info('AI title/meta suggestion skipped', ['url' => $this->url, 'reason' => $result]);
         }
