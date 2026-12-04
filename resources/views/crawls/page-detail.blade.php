@@ -34,6 +34,19 @@
         @endforelse
     </section>
 
+    @if ($r = $detail['review'])
+        <section>
+            <h3 class="font-semibold mb-2">AI kalite yorumu ({{ $r->score }}/100, {{ $r->updated_at->timezone(config('screamingrabbit.alerts.timezone'))->format('d.m.Y') }})</h3>
+            @if ($r->summary)<p class="mb-2">{{ $r->summary }}</p>@endif
+            @foreach ($r->findings ?? [] as $f)
+                <div class="mb-2">
+                    <div class="font-medium">{{ \App\Ai\QualityReview::SEVERITIES[$f['severity']] ?? '' }} · {{ \App\Ai\QualityReview::AREAS[$f['area']] ?? '' }}: {{ $f['problem'] }}</div>
+                    @if ($f['suggestion'])<div class="opacity-80">Öneri: {{ $f['suggestion'] }}</div>@endif
+                </div>
+            @endforeach
+        </section>
+    @endif
+
     @if ($i = $detail['inspection'])
         <section>
             <h3 class="font-semibold mb-2">Google'ın gözünden (URL denetimi, {{ \Carbon\Carbon::parse($i->inspected_at)->format('d.m.Y') }})</h3>

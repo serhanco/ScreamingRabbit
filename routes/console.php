@@ -1,5 +1,6 @@
 <?php
 
+use App\Ai\Visibility;
 use App\Crawler\CrawlMaintenance;
 use App\Crawler\CrawlScheduler;
 use App\Crawler\RedirectChecker;
@@ -49,6 +50,10 @@ Schedule::call(fn () => PageSpeed::runDue())->name('pagespeed')->everyFiveMinute
 
 // Site-wide speed scans: a few PageSpeed calls side by side each minute until every page is measured.
 Schedule::call(fn () => SpeedScan::runDue())->name('speed-scan')->everyMinute()->withoutOverlapping(5);
+
+// AI visibility: watched questions are asked again once a period (weekly by default), a few per run; the jobs wait
+// for the AI rate limit, so the free Gemini quota is spread out.
+Schedule::call(fn () => Visibility::runDue())->name('ai-visibility')->everyThirtyMinutes()->withoutOverlapping(10);
 
 // Projects that asked for daily/weekly/monthly crawls get them started overnight.
 // Inventory from the WordPress Connector plugin, refreshed daily per site (docs/07 §3).
