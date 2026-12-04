@@ -2,8 +2,10 @@
 
 namespace App\Tasks;
 
+use App\Crawler\UrlNormalizer;
 use App\Models\Project;
 use App\Models\Task;
+use App\Models\WpChange;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 
@@ -43,6 +45,26 @@ class ImpactMeter
                 $measured++;
             });
 
+        // Changes written to WordPress (SEO title, meta description, noindex): same 28 days before/after, plus click rate,
+        // which a new title or description affects first.
+        WpChange::query()->where('project_id', $project->id)->where('status', 'applied')->whereNull('reverts_id')->whereNull('impact')
+            ->whereIn('field', ['title', 'description', 'noindex'])->whereNotNull('applied_at')->where('applied_at', '<=', $cutoff)
+            ->each(function (WpChange $change) use (&$measured) {
+                $pages = [UrlNormalizer::hash($change->url)];
+                $done = CarbonImmutable::parse($change->applied_at)->startOfDay();
+                $before = self::sum($change->project_id, $pages, $done->subDays(self::DAYS), $done->subDay());
+                $after = self::sum($change->project_id, $pages, $done->addDay(), $done->addDays(self::DAYS));
+                $ctr = fn ($s) => $s->impressions > 0 ? round($s->clicks / $s->impressions * 100, 1) : null;
+                $change->update(['impact' => [
+                    'before_clicks' => $before->clicks, 'after_clicks' => $after->clicks,
+                    'before_impressions' => $before->impressions, 'after_impressions' => $after->impressions,
+                    'before_ctr' => $ctr($before), 'after_ctr' => $ctr($after),
+                    'change' => $before->clicks > 0 ? round(($after->clicks - $before->clicks) / $before->clicks * 100) : null,
+                    'measured_on' => now()->toDateString(),
+                ]]);
+                $measured++;
+            });
+
         return $measured;
     }
 
@@ -56,7 +78,9 @@ class ImpactMeter
         }
         $change = $impact['change'] === null ? '' : ' ('.($impact['change'] >= 0 ? '+' : '-').'%'.abs($impact['change']).')';
 
-        return "Tıklama {$impact['before_clicks']} → {$impact['after_clicks']}{$change}";
+        $ctr = isset($impact['before_ctr'], $impact['after_ctr']) ? " · CTR %{$impact['before_ctr']} → %{$impact['after_ctr']}" : '';
+
+        return "Tıklama {$impact['before_clicks']} → {$impact['after_clicks']}{$change}{$ctr}";
     }
 
     /**
