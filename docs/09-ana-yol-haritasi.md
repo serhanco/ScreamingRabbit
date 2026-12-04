@@ -260,7 +260,7 @@ Her madde bağımsız bir pakettir; talebe göre öne çekilir.
 - ○ Erişilebilirlik (axe, WCAG) **[VPS]**
 - ○ Site mimarisi görselleştirme (ağaç / kuvvet yönlü grafik)
 - ○ Google Sheets'e otomatik export
-- ○ MCP sunucusu: ScreamingRabbit'i Claude'dan doğal dille kullanma
+- ✓ MCP sunucusu: ScreamingRabbit'i Claude'dan doğal dille kullanma (/mcp, laravel/mcp; kullanıcı başına anahtar "Claude ile kullan (MCP)" sayfasında; araçlar: projeler, proje özeti, bulgu sayfaları, sayfa detayı, GSC fırsatları, AI görünürlük, tarama başlatma; panel yetkileriyle)
 - ○ Diğer platform modülleri (Shopify vb.), talep olursa
 
 ## 9. Bilinçli olarak kapsam dışı
