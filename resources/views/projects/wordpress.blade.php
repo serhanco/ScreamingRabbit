@@ -145,6 +145,8 @@
                                             <span @class(['text-success-600' => $c->status === 'applied', 'text-danger-600' => in_array($c->status, ['conflict', 'failed']), 'text-warning-600' => $c->status === 'proposed'])>{{ \App\Models\WpChange::STATUSES[$c->status] ?? $c->status }}</span>
                                             <div class="text-xs opacity-70">{{ $c->proposer?->name }}@if ($c->approver) · onay: {{ $c->approver->name }}@endif · {{ ($c->applied_at ?? $c->created_at)->timezone(config('screamingrabbit.alerts.timezone'))->format('d.m H:i') }}</div>
                                             @if ($c->error)<div class="text-xs text-danger-600">{{ $c->error }}</div>@endif
+                                            @if ($c->impact)<div class="text-xs mt-1">28 gün etkisi: {{ \App\Tasks\ImpactMeter::label($c->impact) }}</div>
+                                            @elseif ($c->status === 'applied' && in_array($c->field, ['title', 'description', 'noindex']) && ! $c->reverts_id)<div class="text-xs opacity-60 mt-1">Etki, uygulamadan 28 gün sonra Search Console'dan ölçülür.</div>@endif
                                         </td>
                                         <td class="whitespace-nowrap">
                                             @if ($canManage && $c->status === 'proposed')
