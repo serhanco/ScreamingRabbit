@@ -16,9 +16,11 @@ use App\Models\WpChange;
 use App\Models\WpConnection;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\Request;
+use Illuminate\Queue\Middleware\RateLimited;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Facades\RateLimiter;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -150,5 +152,35 @@ class AiTitleMetaTest extends TestCase
             ->callAction('applyAll')
             ->assertNotified('2 değişiklik siteye yazıldı');
         $this->assertSame(0, WpChange::where('status', 'proposed')->count());
+    }
+
+    public function test_a_queued_page_waits_and_retries_when_the_ai_says_too_many_requests(): void
+    {
+        $this->reply = new AiException('Gemini istek sınırına takıldı; biraz sonra yeniden denenecek.', rateLimited: true);
+        $job = (new ProposeTitleMeta($this->project->id, self::URL, $this->admin->id))->withFakeQueueInteractions();
+        $job->handle();
+        $job->assertReleased(60);
+        $this->assertSame(0, WpChange::count());
+
+        // Other errors are not retried, and a page opened by hand still shows the message.
+        $this->reply = new AiException('Gemini isteği reddetti: anahtar geçersiz');
+        $job = (new ProposeTitleMeta($this->project->id, self::URL, $this->admin->id))->withFakeQueueInteractions();
+        $job->handle();
+        $job->assertNotReleased();
+        $this->reply = new AiException('Gemini istek sınırına takıldı; biraz sonra yeniden denenecek.', rateLimited: true);
+        $this->assertStringContainsString('istek sınırına', TitleMeta::propose($this->project, self::URL, $this->admin));
+    }
+
+    public function test_queued_ai_jobs_share_a_per_minute_limit(): void
+    {
+        $job = new ProposeTitleMeta($this->project->id, self::URL, $this->admin->id);
+        $this->assertInstanceOf(RateLimited::class, $job->middleware()[0]);
+        $this->assertSame(0, $job->tries);
+        $this->assertTrue($job->retryUntil() > now()->addHours(2));
+
+        $limit = RateLimiter::limiter('ai')($job);
+        $this->assertSame(8, $limit->maxAttempts);
+        Setting::put('ai_jobs_per_minute', '30');
+        $this->assertSame(30, RateLimiter::limiter('ai')($job)->maxAttempts);
     }
 }

@@ -47,7 +47,7 @@ class AnthropicDriver implements Driver
         } catch (AuthenticationException) {
             throw new AiException('Anthropic API anahtarı geçersiz.');
         } catch (RateLimitException) {
-            throw new AiException('Anthropic istek sınırına takıldı; biraz sonra yeniden denenecek.');
+            throw new AiException('Anthropic istek sınırına takıldı; biraz sonra yeniden denenecek.', rateLimited: true);
         } catch (APIConnectionException) {
             throw new AiException('Anthropic\'e bağlanılamadı.');
         } catch (APIStatusException $e) {

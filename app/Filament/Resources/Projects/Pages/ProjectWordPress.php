@@ -108,8 +108,8 @@ class ProjectWordPress extends Page
                 ->icon(Heroicon::OutlinedQueueList)
                 ->color('gray')
                 ->visible(fn (): bool => $this->canUseAi())
-                ->modalDescription('Son taramada başlığı veya açıklaması eksik, kopya, çok uzun ya da çok kısa olan sayfalar için öneri hazırlanır; Google\'da en çok gösterim alanlar önce. Öneriler birkaç dakika içinde aşağıdaki listeye düşer, her biri ayrıca onaylanır.')
-                ->schema([Select::make('count')->label('Sayfa sayısı')->options([5 => '5 sayfa', 10 => '10 sayfa', 20 => '20 sayfa'])->default(10)->selectablePlaceholder(false)])
+                ->modalDescription('Son taramada başlığı veya açıklaması eksik, kopya, çok uzun ya da çok kısa olan sayfalar için öneri hazırlanır; Google\'da en çok gösterim alanlar önce. Öneriler dakikada en fazla 8 sayfa hızla (ücretsiz AI sınırı) aşağıdaki listeye düşer, her biri ayrıca onaylanır.')
+                ->schema([Select::make('count')->label('Sayfa sayısı')->options([5 => '5 sayfa', 10 => '10 sayfa', 20 => '20 sayfa', 50 => '50 sayfa', 100 => '100 sayfa'])->default(10)->selectablePlaceholder(false)])
                 ->action(function (array $data, Action $action): void {
                     $urls = TitleMeta::candidates($this->record, (int) $data['count']);
                     if ($urls === []) {
@@ -125,7 +125,7 @@ class ProjectWordPress extends Page
                     foreach ($urls as $url) {
                         ProposeTitleMeta::dispatch($this->record->id, $url, auth()->id());
                     }
-                    Notification::make()->title('Öneriler hazırlanıyor')->body(count($urls) + 1 .' sayfa; kalanlar birkaç dakika içinde listeye düşer.')->success()->send();
+                    Notification::make()->title('Öneriler hazırlanıyor')->body(count($urls) + 1 .' sayfa; kalanlar dakikada yaklaşık 8 sayfa hızla listeye düşer (yaklaşık '.max(1, (int) ceil(count($urls) / 8)).' dakika).')->success()->send();
                 }),
             Action::make('aiAlt')
                 ->label('AI ile alt metin öner')
