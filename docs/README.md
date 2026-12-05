@@ -13,6 +13,7 @@ ScreamingRabbit, SEO danışmanının müşteri sitelerini kendi sunucusunda sü
 | 07 | [WordPress modülü](07-wordpress-modulu.md) | WP'ye özel dış SEO/güvenlik kontrolleri, bağlantı eklentisi, güvenlik modeli, fazlar |
 | 08 | [İzleme ve bildirimler](08-izleme-ve-bildirimler.md) | Erişilebilirlik (uptime) izleyici, kesinti kaydı, e-posta/Telegram uyarıları, uptime raporu |
 | 09 | [Ana yol haritası](09-ana-yol-haritasi.md) | Tüm fazlar ve her fazdaki özellikler, Screaming Frog kapsama özeti |
+| 10 | [Rakip incelemesi (Aralık 2026)](10-rakip-incelemesi-2026-12.md) | Rakiplerin 2026 yenilikleri, bizde eksik olanlar, fark yaratacaklarımız, Faz 8 önerisi |
 
 ## Yol haritası
 
